@@ -56,7 +56,7 @@ body {
     background-color: var(--primary-color);
     font-family: var(--font-family);
     display: grid;
-    grid-template-columns: 25% 75%;
+    grid-template-columns: minmax(180px, 20%) 1fr;
     grid-template-rows: auto 1fr;
     min-height: 100vh;
 }
@@ -83,9 +83,8 @@ a.regular:visited {
 }
 
 .theme-toggle {
-    display: block;
     padding: 0.6rem 0.9rem;
-    margin: 0 auto 1rem;
+    margin: 0 1rem;
     color: var(--accent-color);
     background-color: var(--mode-img-color);
     border: 1px solid var(--secondary-color);
@@ -111,6 +110,24 @@ a.regular:visited {
     object-fit: contain;
 }
 
+.sidebar-nav {
+    margin: 2rem 1rem 0;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    font-size: 1rem;
+}
+
+.nav-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
 header {
     grid-column: 2;
     grid-row: 1;
@@ -119,10 +136,30 @@ header {
 main {
     grid-column: 2;
     grid-row: 2;
+    padding-bottom: 4rem;
+}
+
+footer {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: max(180px, 20vw);
+    z-index: 1;
+    min-height: 3rem;
+    padding: 1.5rem;
+    background-color: var(--primary-color);
+    text-align: center;
+    font-size: 0.85rem;
+    border-top: 2px solid var(--secondary-color);
+}
+
+header, main {
+    margin-left: 0.5rem;
 }
 
 h1 {
     padding: 1.5rem;
+    margin-top: 1rem;
     font-size: 2.5rem;
     text-align: center;
 }
@@ -140,4 +177,3 @@ h2 code {
 p {
     padding: 1.5rem 1.5rem 0.25rem;
 }
-
