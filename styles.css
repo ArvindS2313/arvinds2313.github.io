@@ -23,6 +23,7 @@
     --link-visited-color: #5b4b8a;
     --code-color: #365314;
     --mode-img-color: #f5f3ea;
+    --contact-form-border-color: var(--secondary-color);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,6 +37,7 @@
         --link-visited-color: #f9ddc0;
         --code-color: #def579;
         --mode-img-color: #eeefe3;
+        --contact-form-border-color: var(--accent-color);
     }
 }
 
@@ -49,6 +51,7 @@
     --link-visited-color: #f9ddc0;
     --code-color: #def579;
     --mode-img-color: #eeefe3;
+    --contact-form-border-color: var(--accent-color);
 }
 
 body {
@@ -56,8 +59,8 @@ body {
     background-color: var(--primary-color);
     font-family: var(--font-family);
     display: grid;
-    grid-template-columns: minmax(220px, 20%) 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(180px, 20%) 1fr;
+    grid-template-rows: auto 1fr auto;
     min-height: 100vh;
 }
 
@@ -77,14 +80,14 @@ a.regular:visited {
 }
 
 .sidebar {
-    grid-row: 1 / 3;
+    grid-row: 1 / 4;
     padding: 1.5rem;
     border-right: 2px solid var(--secondary-color);
 }
 
 .theme-toggle {
     padding: 0.6rem 0.9rem;
-    margin: 0 1rem;
+    /* margin: 0 1rem; */
     color: var(--accent-color);
     background-color: var(--mode-img-color);
     border: 1px solid var(--secondary-color);
@@ -111,7 +114,7 @@ a.regular:visited {
 }
 
 .sidebar-nav {
-    margin: 2rem 1rem 0;
+    margin: 2rem 0;
 }
 
 .sidebar-nav ul {
@@ -136,15 +139,12 @@ header {
 main {
     grid-column: 2;
     grid-row: 2;
-    padding-bottom: 4rem;
+    margin-bottom: 1rem;
 }
 
 footer {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: max(180px, 20vw);
-    z-index: 1;
+    grid-column: 2;
+    grid-row: 3;
     min-height: 3rem;
     padding: 1.5rem;
     background-color: var(--primary-color);
@@ -201,4 +201,115 @@ h2 code {
 
 p {
     padding: 1.5rem 1.5rem 0.25rem;
+}
+
+/* contact form styles */
+.contact-form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border: 1px solid var(--contact-form-border-color);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.65rem;
+    color: var(--accent-color);
+    background-color: var(--primary-color);
+    border: 1px solid var(--contact-form-border-color);
+    border-radius: 0.25rem;
+    font: inherit;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form-status:empty {
+    display: none;
+}
+
+.contact-form button {
+    justify-self: start;
+    padding: 0.6rem 0.9rem;
+    color: var(--accent-color);
+    background-color: var(--primary-color);
+    border: 1px solid var(--contact-form-border-color);
+    border-radius: 0.25rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.contact-form button:hover,
+.contact-form button:focus-visible {
+    border-color: var(--accent-color);
+}
+
+/* project content styles */
+.project-titles {
+    margin: 1rem 0 0;
+    max-width: 90%;
+}
+
+.project-titles button {
+    margin: 0 0rem 0.25rem 1rem;
+    padding: 0.75rem 1.25rem;
+    color: var(--accent-color);
+    border: 1px solid var(--secondary-color);
+    border-radius: 0.5rem;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: color 0.25s, background-color 0.25s, border-color 0.25s;
+}
+
+.project-titles button:hover,
+.project-titles button:focus-visible {
+    color: var(--primary-color);
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+#project-content {
+    margin: 1rem;
+    padding: 1.5rem;
+    /* max-width: 90%; */
+    border: 1px solid var(--secondary-color);
+}
+
+#project-content h1 {
+    margin: 0 0 1rem;
+    padding: 0;
+    font-size: 1.75rem;
+    text-align: left;
+}
+
+#project-content h2,
+#project-content h3,
+#project-content h4,
+#project-content h5,
+#project-content h6 {
+    margin: 1.5rem 0 0.5rem;
+    padding: 0;
+    text-align: left;
+}
+
+#project-content p {
+    margin-bottom: 1rem;
+    padding: 0;
+}
+
+#project-content ul,
+#project-content ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+}
+
+#project-content pre,
+#project-content pre code {
+    font-size: 1rem;
 }

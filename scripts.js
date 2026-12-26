@@ -2,6 +2,11 @@
 const themeToggle = document.querySelector("#theme-toggle");
 const themeToggleIcon = document.querySelector("#theme-toggle-icon");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+}
 
 function updateThemeToggle() {
     const currentTheme = document.documentElement.dataset.theme
@@ -14,7 +19,9 @@ function updateThemeToggle() {
 themeToggle.addEventListener("click", () => {
     const currentTheme = document.documentElement.dataset.theme
         || (systemTheme.matches ? "dark" : "light");
-    document.documentElement.dataset.theme = currentTheme === "dark" ? "light" : "dark";
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem("theme", nextTheme);
     updateThemeToggle();
 });
 
