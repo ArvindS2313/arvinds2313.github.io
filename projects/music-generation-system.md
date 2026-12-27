@@ -35,4 +35,4 @@ If you want to hear some of the music, here ya' go.
 <br>
 <br>
 
-Also, read my research paper if you're that bored and want to learn more about the architecture. 
+Also, read my [research paper](../other/Shyam%20WESEF%20Research%20Paper%2024-25.pdf) if you're that bored and want to learn more about the architecture.
