@@ -313,3 +313,72 @@ p {
 #project-content pre code {
     font-size: 1rem;
 }
+
+@media (max-width: 700px) {
+    body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+    }
+
+    .sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        padding: 0.75rem 1rem;
+        border-right: 0;
+        border-bottom: 2px solid var(--secondary-color);
+    }
+
+    .sidebar-nav {
+        margin: 0;
+    }
+
+    .sidebar-nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    header,
+    main,
+    footer {
+        grid-column: 1;
+    }
+
+    header {
+        grid-row: 2;
+    }
+
+    main {
+        grid-row: 3;
+        min-width: 0;
+        margin: 0 0.5rem 1rem;
+    }
+
+    footer {
+        grid-row: 4;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .socials {
+        margin-left: 0;
+    }
+
+    #project-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    #project-content a {
+        overflow-wrap: anywhere;
+    }
+}
