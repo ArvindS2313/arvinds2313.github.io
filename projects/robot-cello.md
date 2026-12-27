@@ -1,0 +1,7 @@
+# Robot Cello
+
+This was part of a VIP (Vertically Integrated Project) team I was part of Spr '26 and Fall '26. Our lab had a cello and a UR5e robotic arm, and the goal was to design that arm to accurately hold the bow and play the cello. Progress as follows.
+
+Spr '26: Developed a training script that parallelized reinforcement learning (RL) algorithms a team member had written with the movement control algorithm (UR RTDE) another member wrote. Essentially, it handled the back-and-forth between playing a note on the cello (movement code) and sending that data to the RL algorithm to store in its replay/rollout buffer. Secondly, we realized that all training would have to be done on the actual robot due to complications with training on sim. Obviously training directly on the robot arm risked damaging the cello if extreme force was applied. So, I wrote a Gaussian process (GP) to restrict z-axis force to learned thresholds. I don't actually believe we ever used much of the code I wrote this semester, since we changed directions quite a bit over the summer.
+
+Fall '26: Made less contributions this semester, but I formalized an outline for the RL algorithm to take data in multiple modalities (inputs) and encode that information (lots of literature review). Further details can't be said as this research is ongoing. 
