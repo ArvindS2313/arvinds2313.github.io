@@ -5,28 +5,14 @@ const projectTitles = document.querySelector(".project-titles");
 const projectContent = document.querySelector("#project-content");
 
 async function findProjectFiles() {
-    const directoryUrl = new URL("projects/", document.baseURI);
-    const response = await fetch(directoryUrl);
+    const manifestUrl = new URL("projects/manifest.json", document.baseURI);
+    const response = await fetch(manifestUrl);
     if (!response.ok) {
-        throw new Error(`Unable to list projects/: ${response.status} ${response.statusText}`);
+        throw new Error(`Unable to load manifest: ${response.status} ${response.statusText}`);
     }
 
-    const directoryPage = new DOMParser().parseFromString(await response.text(), "text/html");
-    const directoryPath = directoryUrl.pathname;
-    const projectFiles = Array.from(directoryPage.querySelectorAll("a[href]"))
-        .map(link => new URL(link.getAttribute("href"), directoryUrl))
-        .filter(url =>
-            url.origin === directoryUrl.origin &&
-            url.pathname.startsWith(directoryPath) &&
-            !url.pathname.slice(directoryPath.length).includes("/") &&
-            /\.md$/i.test(url.pathname)
-        );
-
-    if (projectFiles.length === 0) {
-        throw new Error("No Markdown project files found in projects/.");
-    }
-
-    return projectFiles.map(url => url.href);
+    const fileNames = await response.json();
+    return fileNames.map(name => new URL(name, manifestUrl).href);
 }
 
 function getFirstHeading(markdown) {

@@ -1,0 +1,37 @@
+# Generated using AI.
+
+name: Deploy site
+
+on:
+  push:
+    branches: ["master"]         
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Copy the repo onto GitHub's machine
+        uses: actions/checkout@v4
+
+      - name: Create manifest.json        
+        run: |
+          python3 -c 'import json, os; print(json.dumps(sorted(f for f in os.listdir("projects") if f.endswith(".md"))))' > projects/manifest.json
+
+      - uses: actions/configure-pages@v5
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Publish it
+        id: deployment
+        uses: actions/deploy-pages@v5
